@@ -7,6 +7,7 @@
 - [x] Place the uploaded Google verification file at its original verification filename and verify its public response.
 - [ ] Verify both images on IONOS after deployment (requires execution of the GitHub workflow; no IONOS credentials available here).
 - [x] Center and enlarge the two career navigation buttons.
+- [x] Place the workday playback control below the timeline and add the selected time at the left center of each photo.
 - [x] Extend the career background behind the entire introduction through “mehr als andere”.
 - [x] Add the nine-position section at the bottom of the career page using the Kralemann reference layout.
 - [x] Extend the grouped open positions with Klempnermeister, Klempner-Vorarbeiter and Klempnergeselle and their detail pages.

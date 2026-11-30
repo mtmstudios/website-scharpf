@@ -66,6 +66,9 @@ export function KarriereArbeitstag() {
             <button key={s.time + i} type="button" onClick={() => setIndex(i)} aria-current={i === index} className={`shrink-0 rounded-full border px-4 py-2 text-base ${i === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground"}`}>{s.time}</button>
           ))}
         </div>
+        <div className="mt-6 flex justify-center">
+          <Button variant="outline" className="rounded-full border-primary text-primary" onClick={() => setPlaying((v) => !v)}>{playing ? <Pause /> : <Play />}{playing ? "Tag pausieren" : "Tag abspielen"}</Button>
+        </div>
       </div>
 
       <div className="mx-auto mt-6 w-full max-w-6xl overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
@@ -82,14 +85,15 @@ export function KarriereArbeitstag() {
         </div>
         <figure className="relative w-full bg-background">
           <img src={foto.src} alt={foto.alt} loading="lazy" className={`block aspect-[16/9] w-full sm:aspect-[21/9] ${station.time === "06:40" ? "object-contain" : "object-cover"}`} />
+          <div aria-label="Uhrzeit auf dem Bild" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-md bg-background/95 px-4 py-3 text-center shadow-md sm:left-6 sm:px-6 sm:py-4">
+            <span className="font-display text-2xl font-bold text-primary sm:text-4xl">{station.time}</span>
+            {station.time !== "Abschluss" && <span className="ml-2 text-sm font-bold text-primary">Uhr</span>}
+          </div>
           <figcaption className="absolute bottom-3 left-3 rounded bg-background px-2 py-1 text-sm font-medium leading-normal text-foreground">Mit KI erstellt</figcaption>
         </figure>
       </div>
 
       <div className="mx-auto mt-8 w-full max-w-6xl">
-        <div className="mt-6 flex justify-center">
-          <Button variant="outline" className="rounded-full border-primary text-primary" onClick={() => setPlaying((v) => !v)}>{playing ? <Pause /> : <Play />}{playing ? "Tag pausieren" : "Tag abspielen"}</Button>
-        </div>
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-muted-foreground">Kein Baustellentag läuft genau gleich. Diese Beispiele zeigen dir, wie ein Tag in unseren drei Gewerken bei E. Scharpf aussehen kann.</p>
       </div>
 
