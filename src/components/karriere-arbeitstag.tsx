@@ -84,7 +84,7 @@ export function KarriereArbeitstag() {
           </div>
         </div>
         <figure className="relative w-full bg-background">
-          <img src={foto.src} alt={foto.alt} loading="lazy" className={`block aspect-[16/9] w-full sm:aspect-[21/9] ${station.time === "06:40" ? "object-contain" : "object-cover"}`} />
+          <img src={foto.src} alt={foto.alt} loading="lazy" className={`block w-full ${station.time === "06:40" ? "aspect-[3/2] object-contain" : "aspect-[16/9] object-cover sm:aspect-[21/9]"}`} />
           <div aria-label="Uhrzeit auf dem Bild" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-md bg-background/95 px-4 py-3 text-center shadow-md sm:left-6 sm:px-6 sm:py-4">
             <span className="font-display text-2xl font-bold text-primary sm:text-4xl">{station.time}</span>
             {station.time !== "Abschluss" && <span className="ml-2 text-sm font-bold text-primary">Uhr</span>}
