@@ -89,7 +89,7 @@ function Karriere() {
           <BewerbungsButton>Jetzt bewerben</BewerbungsButton>
         </div>
 
-        <h2 id="betrieb-kennenlernen" className="mt-12 scroll-mt-32 font-display text-3xl font-bold text-foreground sm:text-4xl">
+        <h2 id="betrieb-kennenlernen" className="mt-12 scroll-mt-32 font-display text-[2.1126rem] leading-tight font-bold text-foreground sm:text-[3.169rem]">
           Vorteile vom Handwerk
         </h2>
         <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
@@ -105,7 +105,7 @@ function Karriere() {
             <div
               key={title}
               tabIndex={0}
-              className="group relative min-h-72 overflow-hidden rounded-lg border border-border bg-card p-6 shadow-sm outline-none transition-shadow hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary"
+              className="group relative min-h-144 overflow-hidden rounded-lg border border-border bg-card p-6 shadow-sm outline-none transition-shadow hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary"
             >
               <img
                 src={img}
