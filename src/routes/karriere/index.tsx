@@ -134,7 +134,7 @@ function Karriere() {
 
       <KarriereVorteile />
 
-      <Section className="pb-6 lg:pb-8">
+      <Section className="pt-0 pb-6 lg:pt-0 lg:pb-8">
         <KarriereArbeitstag />
 
       </Section>

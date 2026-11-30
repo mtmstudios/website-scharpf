@@ -38,8 +38,9 @@ export function KarriereArbeitstag() {
   const choose = (name: string) => { const next = ARBEITSTAG[name] ?? []; const same = next.findIndex((s) => s.time === station.time); setGewerk(name); setIndex(same >= 0 ? same : Math.min(index, Math.max(next.length - 1, 0))); };
 
   return (
-    <section className="mt-16" aria-labelledby="drei-handwerke">
-      <p className="text-center font-display text-3xl font-bold text-primary sm:text-4xl">Ein Arbeitstag bei E. SCHARPF auf der Baustelle</p>
+    <section aria-labelledby="drei-handwerke">
+      <span className="mx-auto block h-1 w-24 bg-primary" aria-hidden="true" />
+      <p className="mt-6 text-center font-display text-3xl font-bold text-primary sm:text-4xl">Ein Arbeitstag bei E. SCHARPF auf der Baustelle</p>
       <h2 id="drei-handwerke" className="mx-auto mt-3 max-w-4xl text-center font-display text-3xl font-bold text-foreground sm:text-5xl">Drei Handwerke. <span className="text-primary">Unterschiedliche Aufgaben.</span> Ein gemeinsames Ergebnis.</h2>
       <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-muted-foreground">Ob Holz, Dachziegel oder Blech: Entdecke, wie unsere drei Gewerke arbeiten, was sie unterscheidet und wie sie gemeinsam ein Bauprojekt voranbringen Vom ersten Kaffee bis zum Feierabend nehmen wir dich mit durch einen typischen Arbeitstag unserer Zimmerer, Dachdecker und Klempner.</p>
 
@@ -97,8 +98,6 @@ export function KarriereArbeitstag() {
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-muted-foreground">Kein Baustellentag läuft genau gleich. Diese Beispiele zeigen dir, wie ein Tag in unseren drei Gewerken bei E. Scharpf aussehen kann.</p>
       </div>
 
-      <h3 className="mt-10 font-display text-2xl font-bold text-foreground"></h3>
-      <p className="mt-3 text-muted-foreground"></p>
     </section>
   );
 }
