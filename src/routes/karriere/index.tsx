@@ -33,15 +33,6 @@ export const Route = createFileRoute("/karriere/")({
   component: Karriere,
 });
 
-// „Das musst du mitbringen" – Punkte wörtlich aus dem XD.
-const ANFORDERUNGEN = [
-  "Du hast eine abgeschlossene Ausbildung als Zimmerer oder Dachdecker oder bringst vergleichbare handwerkliche Erfahrung mit.",
-  "Du verfügst über handwerkliches Geschick, räumliches Vorstellungsvermögen und technisches Verständnis.",
-  "Du bist körperlich belastbar, schwindelfrei und packst gerne mit an. Egal ob in der Werkhalle oder auf der Baustelle.",
-  "Du bist teamfähig, zuverlässig und verantwortungsbewusst.",
-  "Du arbeitest präzise und mit einem hohen Qualitätsbewusstsein.",
-] as const;
-
 function Karriere() {
   return (
     <div className="text-center [&_h2]:mx-auto [&_h3]:mx-auto [&_span[aria-hidden=true]]:mx-auto">
@@ -148,36 +139,6 @@ function Karriere() {
 
       </Section>
 
-      {/* Das musst du mitbringen */}
-      <Section muted>
-        <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-          Das musst du mitbringen:
-        </h2>
-        <ul className="mt-8 max-w-3xl space-y-4">
-          {ANFORDERUNGEN.map((a) => (
-            <li key={a} className="flex gap-3 text-base text-foreground/90">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="mt-1 shrink-0 text-primary"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <span>{a}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10">
-          <BewerbungsButton>Jetzt bewerben</BewerbungsButton>
-        </div>
-      </Section>
       <Section id="offene-stellen" className="scroll-mt-32">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase text-primary">Offene Stellen</p>
