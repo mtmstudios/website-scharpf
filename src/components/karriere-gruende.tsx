@@ -20,12 +20,12 @@ export function KarriereGruende() {
 
   return (
     <section aria-labelledby="warum-scharpf" className="bg-muted/40">
-      <div className="mx-auto max-w-seite px-5 py-12 lg:px-8 lg:py-16">
-        <p className="font-bold uppercase text-primary">Warum E. Scharpf Holzbau?</p>
-        <h2 id="warum-scharpf" className="mx-auto mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+      <div className="mx-auto max-w-seite px-5 pt-6 pb-12 lg:px-8 lg:pt-8 lg:pb-16">
+        <h2 id="warum-scharpf" className="mx-auto max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
           Nicht irgendein Handwerk.<br />Nicht irgendein Betrieb.
         </h2>
-        <div className="mt-10 grid overflow-hidden bg-foreground text-background lg:grid-cols-2">
+        <span className="mx-auto mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
+        <div className="mt-6 grid overflow-hidden bg-foreground text-background lg:grid-cols-2">
           <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]">
             {KAPITEL.map((item, index) => (
               <img key={item.label} src={item.image} alt={index === active ? item.alt : ""} aria-hidden={index !== active} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${index === active ? "opacity-100" : "opacity-0"}`} />
