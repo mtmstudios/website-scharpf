@@ -133,7 +133,9 @@ function Karriere() {
             );
           })}
         </div>
-
+        <h2 className="mx-auto mt-12 max-w-5xl break-words font-display text-3xl font-bold leading-tight text-primary sm:text-4xl">
+          7 GRÜNDE, WARUM E. SCHARPF DEIN NÄCHSTER ARBEITGEBER WIRD
+        </h2>
       </Section>
 
       <section aria-labelledby="warum-scharpf" className="relative isolate overflow-hidden">
