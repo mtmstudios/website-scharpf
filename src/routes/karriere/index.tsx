@@ -148,34 +148,6 @@ function Karriere() {
 
       </Section>
 
-      {/* Beschreibung deiner Stelle */}
-      <Section muted className="pt-0">
-        <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-          Stellenbeschreibung:
-        </h2>
-        <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
-          <p>
-            Ob Neubau von Dachstühlen, Holzhäusern, Fassaden oder die
-            fachgerechte Restaurierung historischer Fachwerkhäuser, bei uns
-            trifft traditionelles Handwerk auf modernste Technik. Gemeinsam
-            fertigen wir Bauteile wie Dach- oder Wandelemente in unserer
-            Werkhalle vor, komplett mit Dämmung und Lattung. Anschließend werden
-            sie transportiert und auf der Baustelle passgenau wieder montiert.
-            Das bedeutet witterungsunabhängige Arbeit, beste Qualität und
-            sichere Installation.
-          </p>
-          <p>
-            Wir bieten dir abwechslungsreiche Aufgaben im Neubau, in der
-            Sanierung und besonders in der Restaurierung historischer Gebäude.
-            Bei uns sicherst Du den Erhalt traditioneller Bausubstanz und setzt
-            zugleich modernste Technik für neue Bauprojekte ein. Dabei
-            arbeitest du mit ökologisch unbedenklichen Materialien, unterstützt
-            von einem starken Team, das Qualität und Präzision großschreibt.
-          </p>
-        </div>
-      </Section>
-
-
       {/* Das musst du mitbringen */}
       <Section muted>
         <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
