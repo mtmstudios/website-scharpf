@@ -49,6 +49,25 @@ export function KarriereArbeitstag() {
         ))}
       </div>
 
+      <div className="mx-auto mt-8 w-full max-w-6xl">
+        <ol className="relative hidden grid-flow-col auto-cols-fr sm:grid" aria-label="Uhrzeiten">
+          <span className="absolute left-[4%] right-[4%] top-2 h-px bg-border" aria-hidden="true" />
+          {stations.map((s, i) => (
+            <li key={s.time + i} className="relative flex justify-center">
+              <button type="button" onClick={() => setIndex(i)} aria-current={i === index} className="flex flex-col items-center gap-2 text-sm">
+                <span className={`block rounded-full border ${i === index ? "h-4 w-4 border-primary bg-primary" : "mt-0.5 h-3 w-3 border-muted-foreground bg-background"}`} />
+                <span className={i === index ? "font-bold text-foreground" : "text-muted-foreground"}>{s.time}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="flex gap-2 overflow-x-auto pb-2 sm:hidden">
+          {stations.map((s, i) => (
+            <button key={s.time + i} type="button" onClick={() => setIndex(i)} aria-current={i === index} className={`shrink-0 rounded-full border px-4 py-2 text-base ${i === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground"}`}>{s.time}</button>
+          ))}
+        </div>
+      </div>
+
       <div className="mx-auto mt-6 w-full max-w-6xl overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
         <div role="status" aria-live="polite" aria-atomic="true" className="flex flex-col-reverse gap-4 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-10">
           <div className="min-w-0">
@@ -68,22 +87,6 @@ export function KarriereArbeitstag() {
       </div>
 
       <div className="mx-auto mt-8 w-full max-w-6xl">
-        <ol className="relative hidden grid-flow-col auto-cols-fr sm:grid" aria-label="Uhrzeiten">
-          <span className="absolute left-[4%] right-[4%] top-2 h-px bg-border" aria-hidden="true" />
-          {stations.map((s, i) => (
-            <li key={s.time + i} className="relative flex justify-center">
-              <button type="button" onClick={() => setIndex(i)} aria-current={i === index} className="flex flex-col items-center gap-2 text-sm">
-                <span className={`block rounded-full border ${i === index ? "h-4 w-4 border-primary bg-primary" : "mt-0.5 h-3 w-3 border-muted-foreground bg-background"}`} />
-                <span className={i === index ? "font-bold text-foreground" : "text-muted-foreground"}>{s.time}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="flex gap-2 overflow-x-auto pb-2 sm:hidden">
-          {stations.map((s, i) => (
-            <button key={s.time + i} type="button" onClick={() => setIndex(i)} aria-current={i === index} className={`shrink-0 rounded-full border px-4 py-2 text-base ${i === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground"}`}>{s.time}</button>
-          ))}
-        </div>
         <div className="mt-6 flex justify-center">
           <Button variant="outline" className="rounded-full border-primary text-primary" onClick={() => setPlaying((v) => !v)}>{playing ? <Pause /> : <Play />}{playing ? "Tag pausieren" : "Tag abspielen"}</Button>
         </div>
