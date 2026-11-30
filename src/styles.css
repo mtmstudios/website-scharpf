@@ -75,6 +75,9 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-holz: var(--holz);
+  --color-holz-dunkel: var(--holz-dunkel);
+  --color-holz-dunkel-foreground: var(--holz-dunkel-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -130,6 +133,10 @@
 
   --accent: oklch(0.4668 0.0549 187.02); /* #32645F Mint/Salbei */
   --accent-foreground: oklch(1 0 0);
+
+  --holz: oklch(0.7465 0.0373 67.5); /* #B8A189 Holz-Strichgrafik */
+  --holz-dunkel: oklch(0.3159 0.0204 55.6); /* #3D3029 dunkles Holzbraun */
+  --holz-dunkel-foreground: oklch(1 0 0);
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);

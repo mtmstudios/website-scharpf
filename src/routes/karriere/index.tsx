@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
 import { Section } from "@/components/sections";
 import { KarriereGruende } from "@/components/karriere-gruende";
@@ -11,9 +11,8 @@ import vorteilGeschafft from "@/assets/vorteil-geschafft.jpg";
 import vorteilKarriere from "@/assets/vorteil-karriere.jpg";
 import vorteilHolz from "@/assets/vorteil-holz.jpg";
 import { KarriereArbeitstag } from "@/components/karriere-arbeitstag";
-import { KARRIERE_STELLENGRUPPEN } from "@/lib/karriere-stellen";
+import { KarriereStellenListe } from "@/components/karriere-stellen-liste";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, House, Hammer, Wrench, GraduationCap } from "lucide-react";
 
 export const Route = createFileRoute("/karriere/")({
   head: () => ({
@@ -146,33 +145,7 @@ function Karriere() {
           <h3 className="mt-4 font-display text-3xl font-bold text-foreground sm:text-4xl">Zwölf Wege, bei uns anzufangen</h3>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Von der Ausbildung über die Gesellen- und Vorarbeiterstelle bis zur Meisterstelle – im Dachdecker-, Zimmerer- und Klempnerhandwerk. Jede Stelle hat ihre eigene Seite mit allen Details.</p>
         </div>
-        <div className="mt-8 grid items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {KARRIERE_STELLENGRUPPEN.map((gruppe) => {
-            const Icon = gruppe.titel === "Dachdecker" ? House : gruppe.titel === "Zimmerer" ? Hammer : gruppe.titel === "Klempner" ? Wrench : GraduationCap;
-            return (
-              <div key={gruppe.titel} className="space-y-4">
-                <div className="relative isolate flex min-h-24 items-center gap-3 overflow-hidden rounded-md border-l-4 border-primary px-5 py-4">
-                  <img src={gruppe.bild} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-                  <div className="absolute inset-0 -z-10 bg-foreground/65" aria-hidden="true" />
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Icon className="h-5 w-5" /></span>
-                  <h3 className="font-display text-lg font-bold text-primary-foreground">{gruppe.titel}</h3>
-                </div>
-                {gruppe.stellen.map(stelle => (
-                  <article key={stelle.to} className={`flex min-h-52 flex-col rounded-md border border-border bg-card p-5 shadow-sm ${stelle.verfuegbar ? "" : "opacity-60"}`}>
-                    <h4 className="font-display text-lg font-bold text-foreground">{stelle.titel}</h4>
-                    <span className="mt-3 h-0.5 w-8 bg-primary" aria-hidden="true" />
-                    <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{stelle.text}</p>
-                    {stelle.verfuegbar ? (
-                      <Button asChild variant="link" className="mt-4 h-auto justify-between p-0">
-                        <Link to={stelle.to} aria-label={`Stelle ansehen: ${stelle.titel}`}>Stelle ansehen<ArrowRight className="h-4 w-4" /></Link>
-                      </Button>
-                    ) : <p className="mt-4 text-sm font-semibold text-muted-foreground">Aktuell keine Ausbildung</p>}
-                  </article>
-                ))}
-              </div>
-            );
-          })}
-        </div>
+        <KarriereStellenListe />
       </Section>
     </div>
   );
