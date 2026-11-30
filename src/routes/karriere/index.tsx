@@ -89,7 +89,7 @@ function Karriere() {
           <BewerbungsButton>Jetzt bewerben</BewerbungsButton>
         </div>
 
-        <h2 id="betrieb-kennenlernen" className="mt-12 scroll-mt-32 font-display text-[2.1126rem] leading-tight font-bold text-foreground sm:text-[3.169rem]">
+        <h2 id="betrieb-kennenlernen" className="mt-12 scroll-mt-32 font-display text-[2.1126rem] leading-tight font-bold text-primary sm:text-[3.169rem]">
           Warum Handwerk Zukunft hat
         </h2>
         <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
