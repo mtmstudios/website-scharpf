@@ -134,18 +134,19 @@ function Karriere() {
 
       <KarriereVorteile />
 
-      <Section>
+      <Section className="pb-6 lg:pb-8">
         <KarriereArbeitstag />
 
       </Section>
 
-      <Section id="offene-stellen" className="scroll-mt-32">
+      <Section id="offene-stellen" muted className="scroll-mt-32 pt-8 lg:pt-10">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase text-primary">Offene Stellen</p>
+          <span className="mx-auto block h-1 w-24 bg-primary" aria-hidden="true" />
+          <p className="mt-6 text-sm font-bold uppercase text-primary">Offene Stellen</p>
           <h2 className="mt-4 font-display text-3xl font-bold text-foreground sm:text-4xl">Zwölf Wege, bei uns anzufangen</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Von der Ausbildung über die Gesellen- und Vorarbeiterstelle bis zur Meisterstelle – im Dachdecker-, Zimmerer- und Klempnerhandwerk. Jede Stelle hat ihre eigene Seite mit allen Details.</p>
         </div>
-        <div className="mt-12 grid items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
           {KARRIERE_STELLENGRUPPEN.map((gruppe) => {
             const Icon = gruppe.titel === "Dachdecker" ? House : gruppe.titel === "Zimmerer" ? Hammer : gruppe.titel === "Klempner" ? Wrench : GraduationCap;
             return (
