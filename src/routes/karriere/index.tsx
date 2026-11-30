@@ -90,7 +90,7 @@ function Karriere() {
         </div>
 
         <h2 id="betrieb-kennenlernen" className="mt-12 scroll-mt-32 font-display text-[2.1126rem] leading-tight font-bold text-foreground sm:text-[3.169rem]">
-          Vorteile vom Handwerk
+          Warum Handwerk Zukunft hat
         </h2>
         <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
