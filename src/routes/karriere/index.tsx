@@ -104,30 +104,34 @@ function Karriere() {
             ["Abends sehen, was man geschafft hat.", "Du packst mit an, arbeitest im Team und kannst am Ende des Tages stolz auf das sein, was wir gemeinsam geschaffen haben.", vorteilGeschafft],
             ["Eine Ausbildung. Viele Karrierewege.", "Mit einer Ausbildung im Handwerk stehen dir viele Türen offen. Du kannst dich vom Gesellen zum Vorarbeiter oder Meister entwickeln. Und auch darüber hinaus gibt es viele Möglichkeiten – vom Techniker über ein Studium bis hin zum eigenen Betrieb.", vorteilKarriere],
             ["Bau mit Holz. Gestalte Zukunft.", "Mit Holz arbeitest du mit einem nachwachsenden Rohstoff und kannst dazu beitragen, Gebäude ressourcenbewusst und langlebig zu gestalten.", vorteilHolz],
-          ] as const).map(([title, text, img], i) => (
+          ] as const).map(([title, text, img], i) => {
+            const bildKachel = i === 0 || i === 3 || i === 4;
+            return (
             <div
               key={title}
               tabIndex={0}
-              className={`group relative min-h-144 min-w-0 overflow-hidden rounded-lg border border-border bg-card p-6 shadow-sm outline-none transition-shadow hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary ${i === 0 || i === 3 ? "sm:col-span-4" : i === 1 || i === 2 ? "sm:col-span-2" : "sm:col-span-3"}`}
+              className={`group relative flex h-144 min-w-0 flex-col overflow-hidden rounded-lg border border-border text-left outline-none focus-visible:ring-2 focus-visible:ring-primary ${bildKachel ? "bg-card sm:col-span-4" : "bg-primary sm:col-span-2"}`}
             >
+              <div className={`relative min-h-0 flex-1 ${bildKachel ? "" : "flex items-center p-6"}`}>
               <img
                 src={img}
                 alt=""
                 loading="lazy"
                 width={1024}
                 height={768}
-                className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus:scale-100 group-focus:opacity-100"
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${bildKachel ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus:opacity-100"}`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/60 to-foreground/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100" aria-hidden="true" />
-              <span className="absolute bottom-2 left-2 rounded bg-foreground/70 px-2 py-0.5 text-[10px] font-medium text-background opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100">Mit KI erstellt</span>
-              <div className="relative flex h-full flex-col">
-                <span className="font-display text-4xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <span className="mt-3 block h-1 w-10 bg-primary transition-all duration-500 group-hover:w-20" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-xl font-bold text-foreground transition-colors group-hover:text-background group-focus:text-background">{title}</h3>
-                <p className="mt-2 text-muted-foreground transition-colors group-hover:text-background/90 group-focus:text-background/90">{text}</p>
+              <div className="absolute inset-0 bg-foreground/80 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100" aria-hidden="true" />
+              {!bildKachel && <h3 className="relative font-display text-2xl font-bold leading-snug text-primary-foreground group-hover:opacity-0 group-focus:opacity-0">{title}</h3>}
+              <div className="absolute inset-0 flex items-center overflow-y-auto p-6 pb-12 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100">
+                <p className="text-lg leading-relaxed text-primary-foreground">{text}</p>
               </div>
+              <span className={`absolute bottom-2 left-2 rounded bg-foreground/70 px-2 py-0.5 text-[10px] font-medium text-background ${bildKachel ? "" : "opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100"}`}>Mit KI erstellt</span>
+              </div>
+              {bildKachel && <div className="flex min-h-28 items-start bg-card p-5"><h3 className="font-display text-2xl font-bold leading-snug text-card-foreground">{title}</h3></div>}
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </Section>
