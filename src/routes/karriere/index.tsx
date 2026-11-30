@@ -56,7 +56,7 @@ function Karriere() {
         <h1 id="karriere-einstieg" className="font-display text-4xl font-bold text-primary-foreground sm:text-5xl">
           Karriere bei E. Schapf
         </h1>
-        <h2 className="mt-8 max-w-3xl font-display text-3xl font-bold text-primary-foreground sm:text-4xl">
+        <h2 className="mt-8 w-full max-w-5xl break-words font-display text-[3.1689rem] leading-tight font-bold text-primary-foreground sm:text-[4.7535rem]">
           Handwerk mit Anspruch. Karriere mit Perspektive.
         </h2>
         <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
