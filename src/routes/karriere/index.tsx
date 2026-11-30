@@ -268,14 +268,14 @@ function Karriere() {
             const Icon = gruppe.titel === "Dachdecker" ? House : gruppe.titel === "Zimmerer" ? Hammer : gruppe.titel === "Klempner" ? Wrench : GraduationCap;
             return (
               <div key={gruppe.titel} className="space-y-4">
-                <div className="relative isolate flex min-h-24 items-center gap-3 overflow-hidden rounded-lg border-l-4 border-primary px-5 py-4">
+                <div className="relative isolate flex min-h-24 items-center gap-3 overflow-hidden rounded-md border-l-4 border-primary px-5 py-4">
                   <img src={gruppe.bild} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
                   <div className="absolute inset-0 -z-10 bg-foreground/65" aria-hidden="true" />
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Icon className="h-5 w-5" /></span>
                   <h3 className="font-display text-lg font-bold text-primary-foreground">{gruppe.titel}</h3>
                 </div>
                 {gruppe.stellen.map(stelle => (
-                  <article key={stelle.to} className={`flex min-h-52 flex-col rounded-lg border border-border bg-card p-5 shadow-sm ${stelle.verfuegbar ? "" : "opacity-60"}`}>
+                  <article key={stelle.to} className={`flex min-h-52 flex-col rounded-md border border-border bg-card p-5 shadow-sm ${stelle.verfuegbar ? "" : "opacity-60"}`}>
                     <h4 className="font-display text-lg font-bold text-foreground">{stelle.titel}</h4>
                     <span className="mt-3 h-0.5 w-8 bg-primary" aria-hidden="true" />
                     <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{stelle.text}</p>
