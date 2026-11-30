@@ -97,8 +97,8 @@ export function KarriereArbeitstag() {
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-muted-foreground">Kein Baustellentag läuft genau gleich. Diese Beispiele zeigen dir, wie ein Tag in unseren drei Gewerken bei E. Scharpf aussehen kann.</p>
       </div>
 
-      <h3 className="mt-10 font-display text-2xl font-bold text-foreground">Welches Handwerk passt zu dir?</h3>
-      <p className="mt-3 text-muted-foreground">Drei Ausbildungsberufe, unterschiedliche Aufgaben und viele Möglichkeiten für deine berufliche Zukunft.</p>
+      <h3 className="mt-10 font-display text-2xl font-bold text-foreground"></h3>
+      <p className="mt-3 text-muted-foreground"></p>
     </section>
   );
 }
