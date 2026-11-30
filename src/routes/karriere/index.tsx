@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
 import { Section } from "@/components/sections";
-import gruppenbildAsset from "@/assets/scharpf_gruppenbild_hochzeit.jpg.asset.json";
+import { KarriereGruende } from "@/components/karriere-gruende";
 import karriereEinstiegAsset from "@/assets/karriere-handwerk-einstieg.jpg.asset.json";
 import vorteilHandwerk from "@/assets/vorteil-handwerk.jpg";
 import vorteilTeam from "@/assets/vorteil-team.jpg";
@@ -12,7 +12,7 @@ import vorteilHolz from "@/assets/vorteil-holz.jpg";
 import { KarriereArbeitstag } from "@/components/karriere-arbeitstag";
 import { KARRIERE_STELLENGRUPPEN } from "@/lib/karriere-stellen";
 import { Button } from "@/components/ui/button";
-import { History, Layers, Castle, Factory, GraduationCap, ClipboardList, Award, ArrowRight, House, Hammer, Wrench } from "lucide-react";
+import { ArrowRight, House, Hammer, Wrench, GraduationCap } from "lucide-react";
 
 export const Route = createFileRoute("/karriere/")({
   head: () => ({
@@ -138,42 +138,7 @@ function Karriere() {
         </h2>
       </Section>
 
-      <section aria-labelledby="warum-scharpf" className="relative isolate overflow-hidden">
-        <img
-          src={gruppenbildAsset.url}
-          alt="Das Team von E. Scharpf bei einer gemeinsamen Feier"
-          loading="lazy"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-        />
-        <div className="absolute inset-0 -z-10 bg-foreground/80" aria-hidden="true" />
-        <div className="mx-auto max-w-seite px-5 py-12 lg:px-8 lg:py-16">
-          <h2 id="warum-scharpf" className="font-display text-3xl font-bold text-primary-foreground sm:text-4xl">
-            Warum E. Scharpf?
-          </h2>
-          <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
-          <ul className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-2">
-            {([
-              ["Traditionelles Handwerk. Moderne Arbeitsweisen.", "Seit drei Generationen verbinden wir Erfahrung mit moderner Technik und arbeiten gemeinsam an spannenden Bauprojekten. Wir schreiben gemeinsam Geschichte und deine Arbeit ist Jahrhunderte später noch sichtbar.", History],
-              ["Drei Gewerke, viele Möglichkeiten.", "Zimmerer, Dachdecker und Klempner arbeiten bei uns unter einem Dach – und lernen dabei auch die Arbeit der anderen Gewerke kennen.", Layers],
-              ["Projekte, die nicht alltäglich sind.", "Vom modernen Holzbau bis zur Restaurierung historisch bedeutsamer Gebäude (Burgen, Schlösser, Kirchen etc.) erwarten dich abwechslungsreiche und anspruchsvolle Aufgaben.", Castle],
-              ["Moderne Fertigung trifft echtes Handwerk.", "Mit unserer eigenen Vorfertigung verbinden wir präzise Arbeit in der Werkhalle mit handwerklichem Können auf der Baustelle.", Factory],
-              ["Von Profis lernen. Teil einer Gemeinschaft sein.", "Bei uns lernst du von erfahrenen Handwerkern in unterschiedlichen Teams und auf verschiedenen Baustellen. Ein eigener Ausbildungsleiter begleitet dich durch deine Ausbildung – und mit bis zu acht Azubis bist du Teil einer Gemeinschaft, in der ihr euch gegenseitig unterstützt und voneinander lernt.", GraduationCap],
-              ["Gemeinsam planen. Eigenständig umsetzen.", "Bei unseren Azubiprojekten übernehmt ihr selbst das Ruder: Ihr plant, organisiert und setzt eure Projekte eigenständig um – vom ersten Entwurf bis zum fertigen Ergebnis. So lernt ihr früh, Verantwortung zu übernehmen und eigene Lösungen zu entwickeln.", ClipboardList],
-              ["Nachwuchs fördern. Zukunft gestalten.", "Mit unserer Bildungspartnerschaft und innovativen Berufsorientierung zeigen wir jungen Menschen, was im Handwerk steckt. Für dieses Engagement wurden wir 2025 mit dem SCHULEWIRTSCHAFT-Preis ausgezeichnet.", Award],
-            ] as const).map(([title, text, Icon]) => (
-              <li key={title} className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-primary text-primary" aria-hidden="true">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-bold text-primary-foreground">{title}</h3>
-                  <p className="mt-2 text-primary-foreground/90">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <KarriereGruende />
 
       <Section>
         <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
