@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
-import { Section, CategoryBar } from "@/components/sections";
+import { Section } from "@/components/sections";
 import gruppenbildAsset from "@/assets/scharpf_gruppenbild_hochzeit.jpg.asset.json";
 import karriereEinstiegAsset from "@/assets/karriere-handwerk-einstieg.jpg.asset.json";
 import vorteilHandwerk from "@/assets/vorteil-handwerk.jpg";
@@ -43,9 +43,7 @@ const ANFORDERUNGEN = [
 
 function Karriere() {
   return (
-    <div>
-      <CategoryBar breadcrumbs={[{ label: "Karriere bei E. Scharpf Holzbau Restaurierung" }]} color="#E6DCC4" />
-
+    <div className="text-center [&_h2]:mx-auto [&_h3]:mx-auto [&_span[aria-hidden=true]]:mx-auto">
       <section aria-labelledby="karriere-einstieg" className="relative isolate overflow-hidden">
         <img
           src={karriereEinstiegAsset.url}
@@ -54,8 +52,11 @@ function Karriere() {
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 -z-10 bg-foreground/65" aria-hidden="true" />
-        <div className="mx-auto flex min-h-96 max-w-seite flex-col justify-center px-5 py-12 lg:min-h-[28rem] lg:px-8 lg:py-16">
-        <h2 id="karriere-einstieg" className="max-w-3xl font-display text-3xl font-bold text-primary-foreground sm:text-4xl">
+        <div className="mx-auto flex min-h-96 max-w-seite flex-col items-center justify-center px-5 py-12 lg:min-h-[28rem] lg:px-8 lg:py-16">
+        <h1 id="karriere-einstieg" className="font-display text-4xl font-bold text-primary-foreground sm:text-5xl">
+          Karriere bei E. Schapf
+        </h1>
+        <h2 className="mt-8 max-w-3xl font-display text-3xl font-bold text-primary-foreground sm:text-4xl">
           Handwerk mit Anspruch. Karriere mit Perspektive.
         </h2>
         <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
@@ -72,11 +73,11 @@ function Karriere() {
             <a href="#offene-stellen">Offene Stellen</a>
           </Button>
         </div>
-        <h1 className="font-display text-4xl font-bold text-primary-foreground sm:text-5xl">
+        <h2 className="font-display text-4xl font-bold text-primary-foreground sm:text-5xl">
           {"\n\nWerde Teil unseres Teams"}
-        </h1>
+        </h2>
         <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/90">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/90">
           {`Ob Zimmerer, Dachdecker, Klempner oder Bauhelfer: Wir suchen Menschen,\ndie mit Leidenschaft bauen – und bieten dafür mehr als andere.`}
         </p>
         </div>
