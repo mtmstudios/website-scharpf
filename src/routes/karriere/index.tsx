@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
 import { Section } from "@/components/sections";
 import { KarriereGruende } from "@/components/karriere-gruende";
+import { KarriereVorteile } from "@/components/karriere-vorteile";
 import karriereEinstiegAsset from "@/assets/karriere-handwerk-einstieg.jpg.asset.json";
 import vorteilHandwerk from "@/assets/vorteil-handwerk.jpg";
 import vorteilTeam from "@/assets/vorteil-team.jpg";
@@ -140,36 +141,9 @@ function Karriere() {
 
       <KarriereGruende />
 
-      <Section>
-        <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-          Darauf kannst du dich bei uns freuen
-        </h2>
-        <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
-        <div className="mt-8 grid gap-8 sm:grid-cols-2">
-          {[
-            ["4,5 Tage arbeiten. Freitag früher Schluss.", "Bei uns startet dein Wochenende Freitags bereits um 12:30 Uhr."],
-            ["Ein Team, das auch nach Feierabend zusammenkommt.", "Ob Go-Kart-Rennen, Wanderwochenende in den Bergen oder gemeinsames Grillen – wir unternehmen auch außerhalb der Arbeit etwas zusammen."],
-            ["Weiterbildung, die dich weiterbringt.", "Von Produktschulungen bei VELUX bis zu individuellen Weiterbildungen unterstützen wir deine fachliche Entwicklung."],
-            ["Gut ausgestattet für gute Arbeit.", "Hochwertige Werkzeuge, moderne Arbeitsmittel und Arbeitskleidung stellen wir dir kostenfrei zur Verfügung."],
-            ["Ein moderner Fuhrpark.", "Mit unseren gut ausgestatteten Fahrzeugen bist du für die Einsätze auf der Baustelle gerüstet."],
-            ["Mobilität, die zu dir passt.", "Wähle zwischen JobRad und Deutschlandticket."],
-            ["Heute schon an morgen denken.", "Mit einer betrieblichen Altersvorsorge unterstützen wir deine zusätzliche Absicherung."],
-            ["Kaffee am Morgen. Wasser für den Tag.", "Bei uns kannst du dich morgens mit Kaffee versorgen und bekommst kostenlos Wasser gestellt."],
-            ["Spannende Projekte:", "Du arbeitest an einzigartigen Gebäuden, die im Stadtbild sichtbar sind, und gestaltest das Stadtbild mit."],
-            ["Wir sind im Großraum Esslingen sehr aktiv, mit Baustellen aus der Region.", "Deine Werke siehst du auch in Zukunft in deinem Alltag."],
-          ].map(([title, text]) => (
-            <div key={title} className="flex gap-3">
-              <svg viewBox="0 0 24 24" className="mt-1 h-6 w-6 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12l5 5L20 7" />
-              </svg>
-              <div>
-                <h3 className="font-display text-xl font-bold text-foreground">{title}</h3>
-                <p className="mt-2 text-muted-foreground">{text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <KarriereVorteile />
 
+      <Section>
         <KarriereArbeitstag />
 
       </Section>
