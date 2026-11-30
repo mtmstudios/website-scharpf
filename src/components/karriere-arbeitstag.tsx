@@ -43,9 +43,9 @@ export function KarriereArbeitstag() {
       <h2 id="drei-handwerke" className="mx-auto mt-3 max-w-4xl text-center font-display text-3xl font-bold text-foreground sm:text-5xl">Drei Handwerke. <span className="text-primary">Unterschiedliche Aufgaben.</span> Ein gemeinsames Ergebnis.</h2>
       <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-muted-foreground">Ob Holz, Dachziegel oder Blech: Entdecke, wie unsere drei Gewerke arbeiten, was sie unterscheidet und wie sie gemeinsam ein Bauprojekt voranbringen Vom ersten Kaffee bis zum Feierabend nehmen wir dich mit durch einen typischen Arbeitstag unserer Zimmerer, Dachdecker und Klempner.</p>
 
-      <div className="mx-auto mt-8 flex w-full max-w-xl gap-1 rounded-xl border border-border bg-muted p-1" role="group" aria-label="Gewerk auswählen">
+      <div className="mx-auto mt-8 flex w-full max-w-xl gap-3" role="group" aria-label="Gewerk auswählen">
         {Object.keys(ARBEITSTAG).map((name) => (
-          <Button key={name} className="h-12 min-w-0 flex-1 rounded-lg px-3 text-base" variant={name === gewerk ? "default" : "ghost"} aria-pressed={name === gewerk} onClick={() => choose(name)}>{name}</Button>
+          <Button key={name} className="h-12 min-w-0 flex-1 rounded-md px-3 text-base" variant={name === gewerk ? "default" : "outline"} aria-pressed={name === gewerk} onClick={() => choose(name)}>{name}</Button>
         ))}
       </div>
 
