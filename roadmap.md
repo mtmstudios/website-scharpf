@@ -2,6 +2,7 @@
 - [x] Add the official YouTube channel beside Instagram and Facebook.
 - [x] Redesign the company-benefits section as seven selectable split-screen chapters using existing company photos.
 - [x] Present all ten employee perks as selectable split-screen chapters with existing company photos.
+- [x] Restyle all ten employee perks as an orange list with white icons, text and separators matching the uploaded reference.
 - [x] Add and verify the three-trade workday section below the career benefits.
 - [x] Place the uploaded Google verification file at its original verification filename and verify its public response.
 - [ ] Verify both images on IONOS after deployment (requires execution of the GitHub workflow; no IONOS credentials available here).
