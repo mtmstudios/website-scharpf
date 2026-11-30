@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARBEITSTAG } from "./karriere-arbeitstag.data";
 import morgenbesprechung from "@/assets/morgenbesprechung-betriebshof.jpg.asset.json";
@@ -26,6 +26,7 @@ export function KarriereArbeitstag() {
   const [gewerk, setGewerk] = useState("Zimmerer");
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const bildRef = useRef<HTMLElement>(null);
   const stations = ARBEITSTAG[gewerk] ?? [];
   const station = stations[index];
   useEffect(() => {
@@ -35,6 +36,8 @@ export function KarriereArbeitstag() {
   }, [index, gewerk, stations.length, playing]);
   const foto = station?.time === "17:00" ? { src: bauwagenFoto.url, alt: "Gemeinsames Lachen im Bauwagen" } : station?.time === "Abschluss" ? { src: abschlussFoto.url, alt: "Gemeinsam über den Dächern der Stadt" } : station?.time === "16:45" ? { src: sichernFoto.url, alt: "Dachdecker sichern eine weiße Dachplane" } : station?.time === "16:00" ? { src: teamFoto.url, alt: "Dachdecker-Team bei der Dachsanierung" } : station?.time === "15:00" ? { src: stadtFoto.url, alt: "Dacharbeiten über der Stadt" } : station?.time === "13:00" ? { src: loetFoto.url, alt: "Dachhandwerker beim Löten der Kupferrinne" } : station?.time === "12:30" ? { src: mittagFoto.url, alt: "Gemeinsame Mittagspause auf der Baustelle" } : station?.time === "09:30" ? { src: gaubeFoto.url, alt: "Dachsanierung am Gaubenfenster" } : station?.time === "09:00" ? { src: pauseFoto.url, alt: "Pause der Dacharbeiter über der Stadt" } : station?.time === "08:00" && gewerk !== "Klempner" ? { src: dach8.url, alt: "Dachsanierung mit Holzfaserdämmung und Dachfenster" } : station?.title === "Bleche vorbereiten" ? { src: bleche.url, alt: "Bleche vorbereiten in der Werkstatt" } : station?.time === "06:40" ? FOTOS.Zimmerer : station?.title === "Fahrt zur Baustelle" ? { src: fahrt.url, alt: "Gemeinsame Fahrt zur Baustelle" } : FOTOS[gewerk];
   if (!station || !foto) return null;
+  const step = (delta: number) => setIndex((i) => (i + delta + stations.length) % stations.length);
+  const zeigeUhrzeit = (i: number) => { setIndex(i); bildRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
   const choose = (name: string) => { const next = ARBEITSTAG[name] ?? []; const same = next.findIndex((s) => s.time === station.time); setGewerk(name); setIndex(same >= 0 ? same : Math.min(index, Math.max(next.length - 1, 0))); };
 
   return (
@@ -55,7 +58,7 @@ export function KarriereArbeitstag() {
           <span className="absolute left-[4%] right-[4%] top-2 h-px bg-border" aria-hidden="true" />
           {stations.map((s, i) => (
             <li key={s.time + i} className="relative flex justify-center">
-              <button type="button" onClick={() => setIndex(i)} aria-current={i === index} className="flex flex-col items-center gap-2 text-sm">
+              <button type="button" onClick={() => zeigeUhrzeit(i)} aria-current={i === index} className="flex flex-col items-center gap-2 text-sm">
                 <span className={`block rounded-full border ${i === index ? "h-4 w-4 border-primary bg-primary" : "mt-0.5 h-3 w-3 border-muted-foreground bg-background"}`} />
                 <span className={i === index ? "font-bold text-foreground" : "text-muted-foreground"}>{s.time}</span>
               </button>
@@ -64,11 +67,13 @@ export function KarriereArbeitstag() {
         </ol>
         <div className="flex gap-2 overflow-x-auto pb-2 sm:hidden">
           {stations.map((s, i) => (
-            <button key={s.time + i} type="button" onClick={() => setIndex(i)} aria-current={i === index} className={`shrink-0 rounded-full border px-4 py-2 text-base ${i === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground"}`}>{s.time}</button>
+            <button key={s.time + i} type="button" onClick={() => zeigeUhrzeit(i)} aria-current={i === index} className={`shrink-0 rounded-full border px-4 py-2 text-base ${i === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground"}`}>{s.time}</button>
           ))}
         </div>
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex items-center justify-center gap-2">
           <Button variant="outline" className="rounded-full border-primary text-primary" onClick={() => setPlaying((v) => !v)}>{playing ? <Pause /> : <Play />}{playing ? "Tag pausieren" : "Tag abspielen"}</Button>
+          <Button variant="outline" size="icon" className="rounded-full border-primary text-primary" aria-label="Vorherige Uhrzeit" onClick={() => step(-1)}><ChevronLeft /></Button>
+          <Button variant="outline" size="icon" className="rounded-full border-primary text-primary" aria-label="Nächste Uhrzeit" onClick={() => step(1)}><ChevronRight /></Button>
         </div>
       </div>
 
@@ -84,7 +89,7 @@ export function KarriereArbeitstag() {
             {station.time !== "Abschluss" && <span className="ml-2 text-sm font-bold uppercase tracking-widest text-primary">Uhr</span>}
           </div>
         </div>
-        <figure className="relative w-full bg-background">
+        <figure ref={bildRef} className="relative w-full scroll-mt-24 bg-background">
           <img src={foto.src} alt={foto.alt} loading="lazy" className={`block w-full ${station.time === "06:40" ? "aspect-[3/2] object-contain" : "aspect-[16/9] object-cover sm:aspect-[21/9]"}`} />
           <div aria-label="Uhrzeit auf dem Bild" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-md bg-background/95 px-4 py-3 text-center shadow-md sm:left-6 sm:px-6 sm:py-4">
             <span className="font-display text-2xl font-bold text-primary sm:text-4xl">{station.time}</span>
