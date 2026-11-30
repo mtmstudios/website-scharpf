@@ -96,7 +96,7 @@ function Karriere() {
         <h1 className="mx-auto mt-6 max-w-5xl break-words font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl">
           Entdecke die Vielfalt und das Zukunftspotential einer Karriere im Handwerk
         </h1>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-6">
           {([
             ["KI kann viel. Bauen bleibt Handwerk.", "KI verändert viele Berufe. Aber ein Dach decken, einen Dachstuhl bauen oder ein historisches Gebäude restaurieren? Dafür braucht es auch in Zukunft Menschen, die ihr Handwerk verstehen und selbst anpacken.", vorteilHandwerk],
             ["Zusammen arbeiten. Zusammen weiterkommen.", "Bei uns arbeiten erfahrene Fachkräfte, junge Gesellen und Azubis Seite an Seite. Man lernt voneinander, hilft sich gegenseitig – und der Humor kommt bei uns auch nicht zu kurz.", vorteilTeam],
@@ -108,7 +108,7 @@ function Karriere() {
             <div
               key={title}
               tabIndex={0}
-              className="group relative min-h-144 overflow-hidden rounded-lg border border-border bg-card p-6 shadow-sm outline-none transition-shadow hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary"
+              className={`group relative min-h-144 min-w-0 overflow-hidden rounded-lg border border-border bg-card p-6 shadow-sm outline-none transition-shadow hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary ${i === 0 || i === 3 ? "sm:col-span-4" : i === 1 || i === 2 ? "sm:col-span-2" : "sm:col-span-3"}`}
             >
               <img
                 src={img}
