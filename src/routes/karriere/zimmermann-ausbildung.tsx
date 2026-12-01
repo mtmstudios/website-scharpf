@@ -1,11 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
 import { JobSeite } from "@/components/job-seite";
+import { ZimmererAusbildungEinstieg } from "@/components/zimmerer-ausbildung-einstieg";
 
 export const Route = createFileRoute("/karriere/zimmermann-ausbildung")({
   head: () => ({
     meta: [
       { title: "Zimmermann Ausbildung Esslingen – E. Scharpf GmbH" },
+      { property: "og:title", content: "Ausbildung zum Zimmerer – E. Scharpf Esslingen" },
+      { property: "og:description", content: "Dein Einstieg ins Zimmererhandwerk: Ausbildung, Team und berufliche Perspektiven bei E. Scharpf in Esslingen." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content:
@@ -19,6 +24,7 @@ export const Route = createFileRoute("/karriere/zimmermann-ausbildung")({
 function Page() {
   return (
     <JobSeite
+      einstieg={<ZimmererAusbildungEinstieg />}
       bildKlein
       titel="Ausbildung Zimmermann (m/w/d)"
       lead="Du bist motiviert und suchst einen Ausbildungsplatz zum Zimmermann? Dann bewirb dich bei uns!"

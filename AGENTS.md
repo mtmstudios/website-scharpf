@@ -15,4 +15,5 @@
 - Keep grouped career listings and availability in a browser-safe data module; use individual route files and the shared job layout for each role so links resolve independently.
 - Keep the seven company-benefit chapters in a dedicated browser-safe interactive component so selection updates the photo and copy together without affecting other career sections.
 - Keep employee perks in their own browser-safe list component so all perks remain visible independently of the company-benefit chapters.
+- Use the optional JobSeite introduction slot for page-specific apprenticeship designs so other roles and the existing lower sections remain unchanged.
 - IONOS deployment must download both asset-pointer URLs and literal Lovable media URLs before building, then verify the affected live image URLs after SFTP upload; static hosting cannot serve Lovable's asset proxy itself.

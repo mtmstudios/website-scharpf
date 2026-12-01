@@ -58,6 +58,7 @@ export function JobSeite({
   imageNote,
   zusatz,
   bildKlein,
+  einstieg,
 }: {
   titel: string;
   lead: string;
@@ -67,6 +68,7 @@ export function JobSeite({
   imageNote: string;
   zusatz?: ReactNode;
   bildKlein?: boolean;
+  einstieg?: ReactNode;
 }) {
   const { pathname } = useLocation();
   return (
@@ -80,7 +82,7 @@ export function JobSeite({
           art: /ausbildung/i.test(titel) ? "OTHER" : "FULL_TIME",
         })}
       />
-      <Section>
+      {einstieg ?? <Section>
         <Link
           to="/karriere"
           className="text-sm font-semibold text-muted-foreground hover:text-primary"
@@ -99,7 +101,7 @@ export function JobSeite({
         <div className={bildKlein ? "mt-12 max-w-2xl" : "mt-12"}>
           <PlaceholderImage note={imageNote} src={imageSrc} ratio="wide" />
         </div>
-      </Section>
+      </Section>}
 
       <Section muted className="pt-0">
         <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
