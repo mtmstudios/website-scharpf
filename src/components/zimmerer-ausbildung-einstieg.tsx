@@ -71,7 +71,7 @@ export function ZimmererAusbildungEinstieg() {
             <BewerbungsButton className="mt-5 rounded-full border-background bg-background px-6 text-foreground hover:bg-background/90">Jetzt bewerben</BewerbungsButton>
           </div>
           <div className="mt-5 text-center">
-            <BewerbungsButton className="h-auto whitespace-normal border-0 bg-transparent p-0 font-normal text-foreground hover:bg-transparent hover:text-primary">Noch unsicher? Lerne uns bei einem Praktikum kennen.</BewerbungsButton>
+            <BewerbungsButton className="h-auto whitespace-normal border-0 bg-transparent p-0 font-normal text-foreground hover:bg-transparent hover:text-primary">Noch unsicher? Lerne uns bei einem Pktikum kennen.</BewerbungsButton>
           </div>
         </div>
       </div>
