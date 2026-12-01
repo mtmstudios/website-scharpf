@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, GraduationCap, MapPin } from "lucide-react";
+import { ArrowLeft, Check, GraduationCap, MapPin } from "lucide-react";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
 
 const KAPITEL = [
@@ -45,7 +45,7 @@ export function ZimmererAusbildungEinstieg() {
           <span className="inline-flex items-center gap-2"><MapPin className="size-5 text-primary" aria-hidden="true" /> Esslingen</span>
           <span className="inline-flex items-center gap-2"><GraduationCap className="size-5 text-primary" aria-hidden="true" /> Ausbildung</span>
         </div>
-        <BewerbungsButton className="mt-6 rounded-full px-6">Jetzt bewerben <ArrowRight className="size-4" aria-hidden="true" /></BewerbungsButton>
+        <BewerbungsButton className="mt-6 rounded-full px-6">Jetzt bewerben</BewerbungsButton>
         <img src="/fotos/scharpf_karriere_zimmermann_ausbildung.jpg" alt="Auszubildender beim Anreißen eines Sparrens" className="mt-8 aspect-[3/1] w-full rounded-md object-cover" />
         <div className="py-8">
           <h2 className="font-sans text-[1.375rem] tracking-normal sm:text-[1.5rem]">Dein Einstieg ins Handwerk.</h2>
@@ -68,7 +68,7 @@ export function ZimmererAusbildungEinstieg() {
             <p className="text-sm uppercase">Dein nächster Schritt</p>
             <h2 className="mt-4 font-sans text-[1.5rem] tracking-normal sm:text-[1.75rem]">Lernen wir uns kennen.</h2>
             <p className="mt-4 text-base">Bewirb dich unkompliziert über unser Bewerbungsformular. Wir melden uns schnell bei dir zurück.</p>
-            <BewerbungsButton className="mt-5 rounded-full border-background bg-background px-6 text-foreground hover:bg-background/90">Jetzt bewerben <ArrowRight className="size-4" aria-hidden="true" /></BewerbungsButton>
+            <BewerbungsButton className="mt-5 rounded-full border-background bg-background px-6 text-foreground hover:bg-background/90">Jetzt bewerben</BewerbungsButton>
           </div>
           <div className="mt-5 text-center">
             <BewerbungsButton className="h-auto whitespace-normal border-0 bg-transparent p-0 font-normal text-foreground hover:bg-transparent hover:text-primary">Noch unsicher? Lerne uns bei einem Praktikum kennen.</BewerbungsButton>
