@@ -107,12 +107,14 @@ export function JobSeite({
         <h2 className={`font-display text-3xl font-bold text-foreground sm:text-4xl${einstieg ? " text-center" : ""}`}>
           {/ausbildung/i.test(titel) ? "Deine Ausbildung auf einen Blick" : "Deine Stelle auf einen Blick"}
         </h2>
-        <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
-          {beschreibung.map((p) => (
-            <p key={p.slice(0, 40)}>{p}</p>
-          ))}
+        <div className={einstieg ? "mx-auto max-w-3xl" : undefined}>
+          <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
+            {beschreibung.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </div>
+          {zusatz}
         </div>
-        {zusatz}
       </Section>
 
       <Section>
