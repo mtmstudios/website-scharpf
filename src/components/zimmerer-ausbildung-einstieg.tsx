@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, GraduationCap, MapPin } from "lucide-react";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
+import simonVideo from "@/assets/simon-azubi-zimmerer.mp4.asset.json";
+import simonPoster from "@/assets/simon-azubi-zimmerer-poster.jpg.asset.json";
 
 const KAPITEL = [
   {
@@ -73,6 +75,20 @@ export function ZimmererAusbildungEinstieg() {
           <div className="mt-5 text-center">
             <BewerbungsButton className="h-auto whitespace-normal border-0 bg-transparent p-0 font-normal text-foreground hover:bg-transparent hover:text-primary">Noch unsicher? Lerne uns bei einem Pktikum kennen.</BewerbungsButton>
           </div>
+        </div>
+        <div className="mx-auto mt-10 w-full max-w-sm">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={simonPoster.url}
+            width={720}
+            height={1280}
+            aria-label="Video: Simon, Azubi bei E. Scharpf"
+            className="aspect-[9/16] w-full rounded-md bg-foreground object-cover"
+          >
+            <source src={simonVideo.url} type="video/mp4" />
+          </video>
         </div>
       </div>
     </section>
