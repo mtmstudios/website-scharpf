@@ -3,6 +3,8 @@ import { ArrowLeft, Check, GraduationCap, MapPin } from "lucide-react";
 import { BewerbungsButton } from "@/components/bewerbungs-modal";
 import simonVideo from "@/assets/simon-azubi-zimmerer.mp4.asset.json";
 import simonPoster from "@/assets/simon-azubi-zimmerer-poster.jpg.asset.json";
+import vorstellungVideo from "@/assets/vorstellung-scharpf.mp4.asset.json";
+import vorstellungPoster from "@/assets/vorstellung-scharpf-poster.jpg.asset.json";
 
 const KAPITEL = [
   {
@@ -76,19 +78,25 @@ export function ZimmererAusbildungEinstieg() {
             <BewerbungsButton className="h-auto whitespace-normal border-0 bg-transparent p-0 font-normal text-foreground hover:bg-transparent hover:text-primary">Noch unsicher? Lerne uns bei einem Pktikum kennen.</BewerbungsButton>
           </div>
         </div>
-        <div className="mx-auto mt-10 w-full max-w-sm">
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster={simonPoster.url}
-            width={720}
-            height={1280}
-            aria-label="Video: Simon, Azubi bei E. Scharpf"
-            className="aspect-[9/16] w-full rounded-md bg-foreground object-cover"
-          >
-            <source src={simonVideo.url} type="video/mp4" />
-          </video>
+        <div className="mx-auto mt-10 grid w-full max-w-sm gap-6 sm:max-w-none sm:grid-cols-2">
+          {[
+            { src: simonVideo.url, poster: simonPoster.url, label: "Video: Simon, Azubi bei E. Scharpf" },
+            { src: vorstellungVideo.url, poster: vorstellungPoster.url, label: "Video: Vorstellung E. Scharpf" },
+          ].map((video) => (
+            <video
+              key={video.src}
+              controls
+              playsInline
+              preload="none"
+              poster={video.poster}
+              width={720}
+              height={1280}
+              aria-label={video.label}
+              className="aspect-[9/16] w-full rounded-md bg-foreground object-cover"
+            >
+              <source src={video.src} type="video/mp4" />
+            </video>
+          ))}
         </div>
       </div>
     </section>
