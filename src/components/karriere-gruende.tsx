@@ -2,9 +2,10 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gruppenbildAsset from "@/assets/scharpf_gruppenbild_hochzeit.jpg.asset.json";
+import traditionAsset from "@/assets/scharpf_restaurierung_06.jpg.asset.json";
 
 const KAPITEL = [
-  { label: "Tradition", title: "Traditionelles Handwerk. Moderne Arbeitsweisen.", text: "Seit drei Generationen verbinden wir Erfahrung mit moderner Technik und arbeiten gemeinsam an spannenden Bauprojekten. Wir schreiben gemeinsam Geschichte und deine Arbeit ist Jahrhunderte später noch sichtbar.", image: "/fotos/Scharpf_Vater_und_Sohn.jpg", alt: "Zwei Generationen bei E. Scharpf" },
+  { label: "Tradition", title: "Traditionelles Handwerk. Moderne Arbeitsweisen.", text: "Seit drei Generationen verbinden wir Erfahrung mit moderner Technik und arbeiten gemeinsam an spannenden Bauprojekten. Wir schreiben gemeinsam Geschichte und deine Arbeit ist Jahrhunderte später noch sichtbar.", image: traditionAsset.url, alt: "Von E. Scharpf restauriertes historisches Stadthaus" },
   { label: "Drei Gewerke", title: "Drei Gewerke, viele Möglichkeiten.", text: "Zimmerer, Dachdecker und Klempner arbeiten bei uns unter einem Dach – und lernen dabei auch die Arbeit der anderen Gewerke kennen.", image: gruppenbildAsset.url, alt: "Das Team von E. Scharpf bei einer gemeinsamen Feier" },
   { label: "Besondere Projekte", title: "Projekte, die nicht alltäglich sind.", text: "Vom modernen Holzbau bis zur Restaurierung historisch bedeutsamer Gebäude (Burgen, Schlösser, Kirchen etc.) erwarten dich abwechslungsreiche und anspruchsvolle Aufgaben.", image: "/fotos/scharpf_restaurierung_02.jpg", alt: "Restaurierungsprojekt von E. Scharpf" },
   { label: "Vorfertigung", title: "Moderne Fertigung trifft echtes Handwerk.", text: "Mit unserer eigenen Vorfertigung verbinden wir präzise Arbeit in der Werkhalle mit handwerklichem Können auf der Baustelle.", image: "/fotos/scharpf_dachstuhl.jpg", alt: "Holzkonstruktion von E. Scharpf" },
