@@ -24,7 +24,7 @@ const BILDBESCHRIFTUNGEN = [
   "Wilhelma Armour Tiger Anlage",
   "Dach- und Wandelemente",
   "Besichtigung Ladenburger 2024",
-  "",
+  'Azubi Projekt "Heuraufe"',
   "Schülertag 2025",
 ] as const;
 
