@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gruppenbildAsset from "@/assets/scharpf_gruppenbild_hochzeit.jpg.asset.json";
+import gemeinschaftAsset from "@/assets/scharpf_team_radladerschaufel.jpg.asset.json";
 import projektAsset from "@/assets/scharpf_rundholzfassade_projekt.jpg.asset.json";
 import vorfertigungAsset from "@/assets/scharpf_aufstockung_03.jpg.asset.json";
 
@@ -10,7 +11,7 @@ const KAPITEL = [
   { label: "Drei Gewerke", title: "Drei Gewerke, viele Möglichkeiten.", text: "Zimmerer, Dachdecker und Klempner arbeiten bei uns unter einem Dach – und lernen dabei auch die Arbeit der anderen Gewerke kennen.", image: gruppenbildAsset.url, alt: "Das Team von E. Scharpf bei einer gemeinsamen Feier" },
   { label: "Besondere Projekte", title: "Projekte, die nicht alltäglich sind.", text: "Vom modernen Holzbau bis zur Restaurierung historisch bedeutsamer Gebäude (Burgen, Schlösser, Kirchen etc.) erwarten dich abwechslungsreiche und anspruchsvolle Aufgaben.", image: projektAsset.url, alt: "Rundholzfassade aus Naturstämmen, gebaut von E. Scharpf" },
   { label: "Vorfertigung", title: "Moderne Fertigung trifft echtes Handwerk.", text: "Mit unserer eigenen Vorfertigung verbinden wir präzise Arbeit in der Werkhalle mit handwerklichem Können auf der Baustelle.", image: vorfertigungAsset.url, alt: "Aufstockung in Holzbauweise von E. Scharpf" },
-  { label: "Gemeinschaft", title: "Von Profis lernen. Teil einer Gemeinschaft sein.", text: "Bei uns lernst du von erfahrenen Handwerkern in unterschiedlichen Teams und auf verschiedenen Baustellen. Ein eigener Ausbildungsleiter begleitet dich durch deine Ausbildung – und mit bis zu acht Azubis bist du Teil einer Gemeinschaft, in der ihr euch gegenseitig unterstützt und voneinander lernt.", image: "/fotos/scharpf_karriere_zimmerer.jpg", alt: "Zimmerer bei E. Scharpf" },
+  { label: "Gemeinschaft", title: "Von Profis lernen. Teil einer Gemeinschaft sein.", text: "Bei uns lernst du von erfahrenen Handwerkern in unterschiedlichen Teams und auf verschiedenen Baustellen. Ein eigener Ausbildungsleiter begleitet dich durch deine Ausbildung – und mit bis zu acht Azubis bist du Teil einer Gemeinschaft, in der ihr euch gegenseitig unterstützt und voneinander lernt.", image: gemeinschaftAsset.url, alt: "Das Team von E. Scharpf gemeinsam in einer Radladerschaufel bei einer Werksbesichtigung" },
   { label: "Azubiprojekte", title: "Gemeinsam planen. Eigenständig umsetzen.", text: "Bei unseren Azubiprojekten übernehmt ihr selbst das Ruder: Ihr plant, organisiert und setzt eure Projekte eigenständig um – vom ersten Entwurf bis zum fertigen Ergebnis. So lernt ihr früh, Verantwortung zu übernehmen und eigene Lösungen zu entwickeln.", image: "/fotos/scharpf_karriere_zimmermann_ausbildung.jpg", alt: "Einblick in die Zimmererausbildung bei E. Scharpf" },
   { label: "Nachwuchs fördern", title: "Nachwuchs fördern. Zukunft gestalten.", text: "Mit unserer Bildungspartnerschaft und innovativen Berufsorientierung zeigen wir jungen Menschen, was im Handwerk steckt. Für dieses Engagement wurden wir 2025 mit dem SCHULEWIRTSCHAFT-Preis ausgezeichnet.", image: "/fotos/scharpf_firmengebaeude.jpg", alt: "Firmengebäude von E. Scharpf" },
 ] as const;
