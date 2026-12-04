@@ -17,6 +17,16 @@ const KAPITEL = [
   { label: "Nachwuchs fördern", title: "Nachwuchs fördern. Zukunft gestalten.", text: "Mit unserer Bildungspartnerschaft und innovativen Berufsorientierung zeigen wir jungen Menschen, was im Handwerk steckt. Für dieses Engagement wurden wir 2025 mit dem SCHULEWIRTSCHAFT-Preis ausgezeichnet.", image: nachwuchsAsset.url, alt: "Berufsorientierung bei E. Scharpf mit einer Gruppe junger Menschen" },
 ] as const;
 
+const BILDBESCHRIFTUNGEN = [
+  "Alte Feuerwache Esslingen",
+  "Traditionelles Handwerk",
+  "Wilhelma Armour Tiger Anlage",
+  "Dach- und Wandelemente",
+  "Besichtigung Ladenburger 2024",
+  "",
+  "Schülertag 2025",
+] as const;
+
 export function KarriereGruende() {
   const [active, setActive] = useState(0);
   const kapitel = KAPITEL[active];
@@ -34,6 +44,11 @@ export function KarriereGruende() {
             {KAPITEL.map((item, index) => (
               <img key={item.label} src={item.image} alt={index === active ? item.alt : ""} aria-hidden={index !== active} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${index === active ? "opacity-100" : "opacity-0"}`} />
             ))}
+            {BILDBESCHRIFTUNGEN[active] && (
+              <p className="absolute left-4 top-4 z-10 max-w-[calc(100%-2rem)] rounded-md bg-foreground/80 px-3 py-2 text-sm font-semibold text-background sm:text-base">
+                {BILDBESCHRIFTUNGEN[active]}
+              </p>
+            )}
           </div>
           <div className="flex min-w-0 flex-col p-6 text-left sm:p-10">
             <div id="scharpf-kapitel" role="tabpanel" aria-labelledby={`scharpf-kapitel-${active}`} className="flex-1">
