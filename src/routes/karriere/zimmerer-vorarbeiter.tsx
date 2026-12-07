@@ -16,7 +16,7 @@ export const Route = createFileRoute("/karriere/zimmerer-vorarbeiter")({
 });
 function Page() {
   return <JobSeite titel={titel} lead={lead}
-    beschreibung={["Du stimmst die täglichen Arbeiten im Holzbau ab, koordinierst dein Team und arbeitest selbst mit. Von der Vorfertigung bis zur Montage sorgst du dafür, dass Planung und Ausführung zusammenpassen."]}
+    beschreibung={["Du stimmst die täglichen Arbeiten im Holzbau ab, koordinierst dein Team und arbeitest selbst mit. Von der Vorfertigung bis zur Montage sorgst du dafür, dass Planung und Ausführung zusammenpassen. Mit deinem eigenen voll ausgestatteten Fahrzeug, Tablett und Firmanhandy organisierst du deine Baustellen selbst."]}
     anforderungen={["Erfahrung im Zimmererhandwerk", "Organisationstalent, Teamfähigkeit und Verantwortungsbewusstsein"]}
     imageSrc="/fotos/scharpf_karriere_zimmerer.jpg" imageNote="Zimmerer von E. Scharpf" />;
 }
