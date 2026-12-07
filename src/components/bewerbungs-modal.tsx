@@ -7,7 +7,7 @@ import { submitLead } from "@/lib/submit-lead";
 import { Honeypot } from "@/components/honeypot";
 import { cn } from "@/lib/utils";
 
-const BERUFE = ["Dachdecker", "Zimmerer", "Klempner", "Bauhelfer", "Etwas anderes"] as const;
+const BERUFE = ["Zimmerer", "Dachdecker", "Klempner", "Bauhelfer", "Etwas anderes"] as const;
 const FUEHRERSCHEIN = ["Ja", "Nein"] as const;
 const ERREICHBARKEIT = ["8–12 Uhr", "14–17 Uhr", "17–19 Uhr"] as const;
 const SCHRITTE = 3;
