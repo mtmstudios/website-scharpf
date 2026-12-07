@@ -17,3 +17,4 @@
 - Keep employee perks in their own browser-safe list component so all perks remain visible independently of the company-benefit chapters.
 - Use the optional JobSeite introduction slot for page-specific apprenticeship designs so other roles and the existing lower sections remain unchanged.
 - IONOS deployment must download both asset-pointer URLs and literal Lovable media URLs before building, then verify the affected live image URLs after SFTP upload; static hosting cannot serve Lovable's asset proxy itself.
+- Keep application validation in a browser-safe schema module shared by the form and its tests so required-field rules are verified independently of presentation.

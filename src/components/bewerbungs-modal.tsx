@@ -6,33 +6,12 @@ import { Button } from "@/components/ui/button";
 import { submitLead } from "@/lib/submit-lead";
 import { Honeypot } from "@/components/honeypot";
 import { cn } from "@/lib/utils";
+import { applicationSchema } from "@/lib/bewerbung-schema";
 
 const BERUFE = ["Zimmerer", "Dachdecker", "Klempner", "Bauhelfer", "Etwas anderes"] as const;
 const FUEHRERSCHEIN = ["Ja", "Nein"] as const;
 const ERREICHBARKEIT = ["8–12 Uhr", "14–17 Uhr", "17–19 Uhr"] as const;
 const SCHRITTE = 3;
-
-const applicationSchema = z.object({
-  position: z.string().trim().min(1, "Bitte wähle einen Beruf aus.").max(80),
-  license: z.string().trim().min(1, "Bitte wähle Ja oder Nein.").max(10),
-  availability: z.string().trim().min(1, "Bitte wähle eine Uhrzeit aus.").max(30),
-  name: z.string().trim().min(2, "Bitte gib deinen Namen ein.").max(100),
-  phone: z
-    .string()
-    .trim()
-    .min(5, "Bitte gib deine Telefonnummer ein.")
-    .max(30)
-    .regex(/^[0-9+\-\s()/]+$/, "Bitte gib eine gültige Telefonnummer ein."),
-  email: z
-    .string()
-    .trim()
-    .max(255)
-    .refine((value) => value.length === 0 || z.string().email().safeParse(value).success, {
-      message: "Bitte gib eine gültige E-Mail-Adresse ein.",
-    }),
-  location: z.string().trim().min(2, "Bitte gib deinen Wohnort oder deine PLZ ein.").max(120),
-  message: z.string().trim().max(1000, "Bitte kürze deine Nachricht auf maximal 1000 Zeichen."),
-});
 
 const stepOneSchema = applicationSchema.pick({ position: true });
 const stepTwoSchema = applicationSchema.pick({ license: true, availability: true });
@@ -349,9 +328,11 @@ export function BewerbungsButton({
                       <FieldError message={errors.phone} />
                     </div>
                     <div>
-                      <label className="mb-1 block text-sm font-semibold text-foreground" htmlFor="bewerbung-email">E-Mail (optional)</label>
+                      <label className="mb-1 block text-sm font-semibold text-foreground" htmlFor="bewerbung-email">E-Mail *</label>
                       <input
                         id="bewerbung-email"
+                        type="email"
+                        required
                         value={form.email}
                         onChange={(event) => updateField("email", event.target.value)}
                         className={cn(inputClass, errors.email && "border-primary")}
@@ -362,7 +343,7 @@ export function BewerbungsButton({
                       <FieldError message={errors.email} />
                     </div>
                     <div>
-                      <label className="mb-1 block text-sm font-semibold text-foreground" htmlFor="bewerbung-location">Wohnort / PLZ *</label>
+                      <label className="mb-1 block text-sm font-semibold text-foreground" htmlFor="bewerbung-location">Wohnort / PLZ (optional)</label>
                       <input
                         id="bewerbung-location"
                         value={form.location}
