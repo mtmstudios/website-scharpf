@@ -1,4 +1,5 @@
 - [x] Include literal service-tile image URLs in the IONOS media download and deployment checks.
+- [x] Remove the selected requirements and benefits sections only on the Zimmerer apprenticeship page.
 - [x] Add the official YouTube channel beside Instagram and Facebook.
 - [x] Redesign the company-benefits section as seven selectable split-screen chapters using existing company photos.
 - [x] Present all ten employee perks as selectable split-screen chapters with existing company photos.

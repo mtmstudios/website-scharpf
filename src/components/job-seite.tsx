@@ -59,6 +59,7 @@ export function JobSeite({
   zusatz,
   bildKlein,
   einstieg,
+  vorteileAnzeigen = true,
 }: {
   titel: string;
   lead: string;
@@ -69,6 +70,7 @@ export function JobSeite({
   zusatz?: ReactNode;
   bildKlein?: boolean;
   einstieg?: ReactNode;
+  vorteileAnzeigen?: boolean;
 }) {
   const { pathname } = useLocation();
   return (
@@ -117,7 +119,7 @@ export function JobSeite({
         </div>
       </Section>
 
-      <Section>
+      {vorteileAnzeigen ? <Section>
         <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
           Deine Vorteile bei uns
         </h2>
@@ -134,9 +136,9 @@ export function JobSeite({
             </div>
           ))}
         </div>
-      </Section>
+      </Section> : null}
 
-      <Section muted>
+      {anforderungen.length > 0 ? <Section muted>
         <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
           Das musst du mitbringen:
         </h2>
@@ -151,7 +153,7 @@ export function JobSeite({
         <div className="mt-10">
           <BewerbungsButton>Jetzt bewerben</BewerbungsButton>
         </div>
-      </Section>
+      </Section> : null}
 
       <CtaBanner
         title="Klingt nach dir?"
