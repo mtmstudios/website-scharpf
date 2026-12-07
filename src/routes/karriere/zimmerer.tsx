@@ -5,6 +5,10 @@ export const Route = createFileRoute("/karriere/zimmerer")({
   head: () => ({
     meta: [
       { title: "Zimmerer Job Esslingen (m/w/d) – E. Scharpf GmbH" },
+      { property: "og:title", content: "Zimmerer Job Esslingen (m/w/d) – E. Scharpf GmbH" },
+      { property: "og:description", content: "Zimmerer (m/w/d) gesucht: 4,5-Tage-Woche, eigene Werkhalle, moderne Werkzeuge und echte Perspektiven im Familienbetrieb in Esslingen. Jetzt bewerben." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content:
@@ -29,7 +33,6 @@ function Page() {
         "Handwerkliches Geschick, räumliches Vorstellungsvermögen und technisches Verständnis",
         "Teamfähigkeit, Zuverlässigkeit und Verantwortungsbewusstsein",
         "Führerschein Klasse B",
-        "Erfahrung in Holzbau und Restaurierung von Vorteil, aber kein Muss",
       ]}
       imageSrc="/fotos/scharpf_karriere_zimmerer.jpg"
       imageNote="Zimmerer von E. Scharpf beim Aufmaß auf dem Dach"
